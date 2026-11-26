@@ -1,0 +1,6 @@
+{
+  "name": "Society Maintenance Ledger",
+  "description": "Manage society members, monthly maintenance payments, pending dues, late penalties, and yearly reports with live Google Sheets sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
