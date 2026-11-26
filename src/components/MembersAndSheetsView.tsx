@@ -40,7 +40,6 @@ interface MembersAndSheetsViewProps {
   onSyncToSheets: () => void;
   onPullFromSheets: () => void;
   onUpdateSettings: (next: Partial<SocietySettings>) => void;
-  onOpenAddMember: () => void;
   onEditMember: (member: Member) => void;
   onDeleteMember: (member: Member) => void;
   onExportCsv: () => void;
@@ -66,7 +65,6 @@ export const MembersAndSheetsView: React.FC<MembersAndSheetsViewProps> = ({
   onSyncToSheets,
   onPullFromSheets,
   onUpdateSettings,
-  onOpenAddMember,
   onEditMember,
   onDeleteMember,
   onExportCsv,
@@ -472,14 +470,6 @@ export const MembersAndSheetsView: React.FC<MembersAndSheetsViewProps> = ({
                 <span>{t.exportCsvBtn}</span>
               </button>
             )}
-            <button
-              type="button"
-              onClick={onOpenAddMember}
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-teal-700 px-4 text-xs font-medium text-white hover:bg-teal-800 whitespace-nowrap"
-            >
-              <Plus className="h-4 w-4" />
-              <span>{t.addMemberBtn}</span>
-            </button>
           </div>
         </div>
 

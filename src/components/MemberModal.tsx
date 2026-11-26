@@ -9,16 +9,13 @@ interface MemberModalProps {
   defaultMonthlyAmount: number;
   lang: Language;
   onClose: () => void;
-  onSave: (
-    data: {
-      flatNo: string;
-      name: string;
-      phone: string;
-      defaultMaintenance: number;
-      active: boolean;
-    },
-    addAnother: boolean
-  ) => void;
+  onSave: (data: {
+    flatNo: string;
+    name: string;
+    phone: string;
+    defaultMaintenance: number;
+    active: boolean;
+  }) => void;
 }
 
 export const MemberModal: React.FC<MemberModalProps> = ({
@@ -57,9 +54,9 @@ export const MemberModal: React.FC<MemberModalProps> = ({
     setError('');
   }, [isOpen, editingMember, defaultMonthlyAmount]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !editingMember) return null;
 
-  const submitForm = (addAnother: boolean) => {
+  const submitForm = () => {
     if (!flatNo.trim() || !name.trim()) {
       setError(
         lang === 'mr'
@@ -69,22 +66,13 @@ export const MemberModal: React.FC<MemberModalProps> = ({
       return;
     }
     const amt = Math.max(0, Number(defaultMaintenance) || 0);
-    onSave(
-      {
-        flatNo: flatNo.trim(),
-        name: name.trim(),
-        phone: phone.trim(),
-        defaultMaintenance: amt,
-        active,
-      },
-      addAnother
-    );
-    if (addAnother) {
-      setFlatNo('');
-      setName('');
-      setPhone('');
-      setError('');
-    }
+    onSave({
+      flatNo: flatNo.trim(),
+      name: name.trim(),
+      phone: phone.trim(),
+      defaultMaintenance: amt,
+      active,
+    });
   };
 
   return (
@@ -100,7 +88,7 @@ export const MemberModal: React.FC<MemberModalProps> = ({
             id="member-modal-title"
             className="text-lg font-semibold text-slate-900"
           >
-            {editingMember ? t.memberModalEditTitle : t.memberModalAddTitle}
+            {t.memberModalEditTitle}
           </h2>
           <button
             type="button"
@@ -115,7 +103,7 @@ export const MemberModal: React.FC<MemberModalProps> = ({
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            submitForm(false);
+            submitForm();
           }}
           className="mt-5 space-y-4"
         >
@@ -199,15 +187,6 @@ export const MemberModal: React.FC<MemberModalProps> = ({
             >
               {t.cancel}
             </button>
-            {!editingMember && (
-              <button
-                type="button"
-                onClick={() => submitForm(true)}
-                className="h-10 rounded-lg border border-teal-700 bg-teal-50 px-4 text-sm font-medium text-teal-800 hover:bg-teal-100 whitespace-nowrap"
-              >
-                {t.saveAndAddNext}
-              </button>
-            )}
             <button
               type="submit"
               className="h-10 rounded-lg bg-teal-700 px-5 text-sm font-medium text-white hover:bg-teal-800 whitespace-nowrap"

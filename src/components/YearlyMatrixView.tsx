@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Plus, UserPlus } from 'lucide-react';
+import { Users } from 'lucide-react';
 import { getMonthName, translations } from '../i18n/translations';
 import { Language, MaintenanceRecord, Member } from '../types/society';
 import {
@@ -14,7 +14,6 @@ interface YearlyMatrixViewProps {
   year: number;
   lang: Language;
   onOpenPaymentModal: (member: Member, record: MaintenanceRecord) => void;
-  onOpenAddMember: () => void;
 }
 
 export const YearlyMatrixView: React.FC<YearlyMatrixViewProps> = ({
@@ -23,7 +22,6 @@ export const YearlyMatrixView: React.FC<YearlyMatrixViewProps> = ({
   year,
   lang,
   onOpenPaymentModal,
-  onOpenAddMember,
 }) => {
   const t = translations[lang];
   const activeMembers = useMemo(
@@ -56,7 +54,7 @@ export const YearlyMatrixView: React.FC<YearlyMatrixViewProps> = ({
     return (
       <div className="rounded-xl border border-slate-200 bg-white px-6 py-16 text-center">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
-          <UserPlus className="h-6 w-6" />
+          <Users className="h-6 w-6" />
         </div>
         <h3 className="mt-4 text-lg font-semibold text-slate-900">
           {t.emptyTitle}
@@ -64,14 +62,6 @@ export const YearlyMatrixView: React.FC<YearlyMatrixViewProps> = ({
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">
           {t.emptyDesc}
         </p>
-        <button
-          type="button"
-          onClick={onOpenAddMember}
-          className="mt-6 inline-flex h-10 items-center gap-2 rounded-lg bg-teal-700 px-5 text-sm font-medium text-white hover:bg-teal-800 whitespace-nowrap"
-        >
-          <Plus className="h-4 w-4" />
-          <span>{t.emptyAction}</span>
-        </button>
       </div>
     );
   }

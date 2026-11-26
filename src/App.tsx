@@ -189,16 +189,13 @@ export default function App() {
     setSettings((prev) => ({ ...prev, ...patch }));
   };
 
-  const handleSaveMember = (
-    data: {
-      flatNo: string;
-      name: string;
-      phone: string;
-      defaultMaintenance: number;
-      active: boolean;
-    },
-    addAnother: boolean
-  ) => {
+  const handleSaveMember = (data: {
+    flatNo: string;
+    name: string;
+    phone: string;
+    defaultMaintenance: number;
+    active: boolean;
+  }) => {
     if (editingMember) {
       setMembers((prev) =>
         prev.map((m) =>
@@ -212,24 +209,6 @@ export default function App() {
       );
       setEditingMember(null);
       setMemberModalOpen(false);
-    } else {
-      const id =
-        typeof crypto !== 'undefined' && crypto.randomUUID
-          ? `M-${crypto.randomUUID().slice(0, 8)}`
-          : `M-${Date.now()}`;
-      const nextMember: Member = {
-        id,
-        flatNo: data.flatNo,
-        name: data.name,
-        phone: data.phone,
-        defaultMaintenance: data.defaultMaintenance,
-        active: data.active,
-        createdAt: new Date().toISOString(),
-      };
-      setMembers((prev) => [...prev, nextMember]);
-      if (!addAnother) {
-        setMemberModalOpen(false);
-      }
     }
   };
 
@@ -898,13 +877,13 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
-                setEditingMember(null);
-                setMemberModalOpen(true);
+                setEditingExpense(null);
+                setExpenseModalOpen(true);
               }}
               className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-teal-700 px-4 text-sm font-medium text-white hover:bg-teal-800 whitespace-nowrap shrink-0"
             >
               <Plus className="h-4 w-4" />
-              <span>{t.addMemberBtn}</span>
+              <span>{t.addExpenseBtn}</span>
             </button>
           </div>
         </div>
@@ -1185,10 +1164,6 @@ export default function App() {
               onOpenPaymentModal={(member, record) =>
                 setPaymentModalTarget({ member, record })
               }
-              onOpenAddMember={() => {
-                setEditingMember(null);
-                setMemberModalOpen(true);
-              }}
               onOpenBulkPenalty={() => setBulkPenaltyOpen(true)}
               onSendReminder={setReminderTarget}
               onViewExpenses={() => setActiveTab('expenses')}
@@ -1221,10 +1196,6 @@ export default function App() {
               onOpenPaymentModal={(member, record) =>
                 setPaymentModalTarget({ member, record })
               }
-              onOpenAddMember={() => {
-                setEditingMember(null);
-                setMemberModalOpen(true);
-              }}
             />
           )}
 
@@ -1270,10 +1241,6 @@ export default function App() {
               onSyncToSheets={handleRequestSyncToSheets}
               onPullFromSheets={handleRequestPullFromSheets}
               onUpdateSettings={handleUpdateSettings}
-              onOpenAddMember={() => {
-                setEditingMember(null);
-                setMemberModalOpen(true);
-              }}
               onEditMember={(member) => {
                 setEditingMember(member);
                 setMemberModalOpen(true);
